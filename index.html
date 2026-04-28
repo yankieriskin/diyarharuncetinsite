@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>Diyar Harun Çetin — Personal Trainer</title>
+<meta name="description" content="Diyar Harun Çetin · Profesyonel fitness koçluğu. Birebir antrenman, online koçluk ve kişiye özel beslenme." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --bg-2:#111111;
+    --bg-3:#161616;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.14);
+    --text:#f5f5f5;
+    --muted:#8a8a8a;
+    --accent:#ff4d1f;
+    --accent-2:#ffffff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{
+    scroll-behavior:smooth;
+    background:var(--bg);
+    width:100%;
+    overflow-x:hidden;
+    -webkit-text-size-adjust:100%;
+  }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    width:100%;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+  .display-font{
+    font-family:'Anton',sans-serif;
+    font-weight:400;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    line-height:.92;
+  }
+  h1,h2,h3,h4{
+    font-family:'Inter',sans-serif;
+    font-weight:700;
+    letter-spacing:-.5px;
+    line-height:1.1;
+  }
+  a{color:inherit;text-decoration:none}
+  img,video{max-width:100%;display:block}
+  .wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    background:rgba(10,10,10,.78);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;max-width:1400px;margin:0 auto;gap:30px}
+  .nav-links{display:flex;gap:36px;font-size:13px;color:var(--text);text-transform:uppercase;letter-spacing:.12em;font-weight:500}
+  .nav-links a{padding:6px 0;transition:color .25s;position:relative}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-cta{
+    background:var(--accent);color:#0a0a0a;padding:12px 22px;border-radius:999px;
+    font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.15em;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:transform .25s, background .25s, color .25s;
+  }
+  .nav-cta:hover{background:#fff;transform:translateY(-1px)}
+  .menu-btn{display:none;background:none;border:0;color:var(--text);font-size:26px;cursor:pointer}
+
+  /* HERO */
+  .hero{
+    min-height:100vh;
+    padding:140px 0 60px;
+    position:relative;
+    display:flex;flex-direction:column;justify-content:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(ellipse at 70% 20%, rgba(255,77,31,.08), transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(255,255,255,.04), transparent 60%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative;z-index:2}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.04);
+    border:1px solid var(--line-2);
+    border-radius:999px;
+    padding:8px 16px;font-size:12px;color:var(--text);
+    margin-bottom:36px;text-transform:uppercase;letter-spacing:.15em;font-weight:500;
+  }
+  .hero-tag .blink{width:7px;height:7px;border-radius:50%;background:#3ddc84;animation:blink 1.6s infinite;box-shadow:0 0 10px rgba(61,220,132,.7)}
+  @keyframes blink{50%{opacity:.4}}
+
+  h1.display{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(72px, 16vw, 240px);
+    letter-spacing:1px;
+    line-height:.85;
+    margin-bottom:30px;
+    text-transform:uppercase;
+    color:#fff;
+  }
+  h1.display .row{display:block;overflow:hidden}
+  h1.display .word{
+    display:inline-block;
+    transform:translateY(110%);
+    opacity:0;
+    animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards;
+  }
+  h1.display .word.w1{animation-delay:.2s}
+  h1.display .word.w2{animation-delay:.4s}
+  h1.display .word.w3{animation-delay:.6s}
+  h1.display .accent{color:var(--accent)}
+  @keyframes rise{
+    to{transform:translateY(0);opacity:1}
+  }
+  .fade-up{
+    opacity:0;transform:translateY(24px);
+    animation:fadeup 1s ease forwards;
+  }
+  .fade-up.d1{animation-delay:.85s}
+  .fade-up.d2{animation-delay:1.0s}
+  .fade-up.d3{animation-delay:1.15s}
+  @keyframes fadeup{
+    to{opacity:1;transform:none}
+  }
+
+  .hero-sub{
+    display:flex;justify-content:space-between;gap:60px;align-items:flex-end;
+    flex-wrap:wrap;margin-top:30px;
+  }
+  .hero-sub p{font-size:18px;color:var(--muted);max-width:520px;line-height:1.55}
+  .hero-sub p strong{color:var(--text);font-weight:600}
+  .hero-cta-row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    padding:16px 28px;border-radius:999px;font-size:13px;font-weight:600;
+    text-transform:uppercase;letter-spacing:.15em;
+    transition:transform .25s, background .25s, color .25s, border-color .25s;
+    cursor:pointer;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--accent);color:#0a0a0a}
+  .btn-primary:hover{background:#fff;transform:translateY(-2px)}
+  .btn-ghost{border-color:var(--line-2);color:var(--text);background:transparent}
+  .btn-ghost:hover{background:#fff;color:#0a0a0a;border-color:#fff}
+  .btn .arrow{transition:transform .3s}
+  .btn:hover .arrow{transform:translateX(4px)}
+
+  /* HERO VISUAL ROW */
+  .hero-visuals{
+    display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px;margin-top:70px;
+  }
+  .v-card{
+    aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;
+    border:1px solid var(--line);background:var(--bg-2);
+  }
+  .v-card.tall{aspect-ratio:9/14}
+  .v-card video,.v-card .ph{width:100%;height:100%;object-fit:cover;display:block}
+  .ph{
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Anton',sans-serif;font-size:40px;color:#fff;
+    text-align:center;padding:24px;letter-spacing:1px;text-transform:uppercase;
+  }
+  .ph.o{background:linear-gradient(135deg,#ff4d1f,#ff8a4f)}
+  .ph.k{background:linear-gradient(135deg,#1a1a1a,#2c2c2c)}
+  .ph.w{background:linear-gradient(135deg,#3a3a3a,#1a1a1a);color:#fff}
+  .v-card .tag{
+    position:absolute;top:14px;left:14px;
+    background:rgba(10,10,10,.7);color:#fff;backdrop-filter:blur(10px);
+    padding:6px 12px;border-radius:999px;font-size:11px;font-weight:500;
+    text-transform:uppercase;letter-spacing:.15em;
+    border:1px solid var(--line-2);
+  }
+
+  /* MARQUEE */
+  .marquee{
+    background:var(--accent);color:#0a0a0a;
+    overflow:hidden;white-space:nowrap;
+    padding:22px 0;margin-top:80px;
+    border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);
+  }
+  .marquee-track{
+    display:inline-flex;gap:60px;align-items:center;
+    animation:scroll 38s linear infinite;
+    font-family:'Anton',sans-serif;font-size:38px;letter-spacing:2px;text-transform:uppercase;
+  }
+  .marquee-track span{display:inline-flex;align-items:center;gap:60px}
+  .marquee-track .star{font-family:'Inter',sans-serif;color:#0a0a0a;font-size:24px;font-weight:700}
+  @keyframes scroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+
+  /* SECTION FRAME */
+  section{padding:120px 0;position:relative}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:60px;flex-wrap:wrap}
+  .section-head .lbl{
+    font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:10px;
+    text-transform:uppercase;letter-spacing:.25em;
+  }
+  .section-head .lbl::before{content:"";width:24px;height:1px;background:var(--accent)}
+  .section-head h2{
+    font-family:'Anton',sans-serif;
+    font-size:clamp(44px,7vw,108px);letter-spacing:1px;max-width:900px;
+    text-transform:uppercase;line-height:.92;color:#fff;font-weight:400;
+  }
+  .section-head h2 .accent{color:var(--accent)}
+  .section-head .h-right{max-width:340px;color:var(--muted);font-size:15px}
+
+  /* HIGHLIGHTS / VIDEO GRID */
+  .highlights{background:var(--bg)}
+  .hl-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .hl{
+    aspect-ratio:9/16;border-radius:18px;overflow:hidden;position:relative;
+    background:#000;cursor:pointer;
+    transition:transform .35s;border:1px solid var(--line);
+  }
+  .hl:hover{transform:translateY(-6px)}
+  .hl video,.hl .ph{width:100%;height:100%;object-fit:cover;display:block}
+  .hl-title{
+    position:absolute;left:14px;bottom:14px;right:14px;
+    color:#fff;font-family:'Anton',sans-serif;font-size:18px;
+    text-transform:uppercase;letter-spacing:1px;
+    text-shadow:0 2px 12px rgba(0,0,0,.6);display:flex;justify-content:space-between;align-items:flex-end;
+  }
+  .hl-play{
+    width:32px;height:32px;border-radius:50%;background:#fff;color:#0a0a0a;
+    display:flex;align-items:center;justify-content:center;font-size:11px;
+  }
+
+  /* SERVICES */
+  .services{background:#080808;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .svc-list{display:grid;grid-template-columns:1fr;gap:0}
+  .svc-row{
+    display:grid;grid-template-columns:80px 1.6fr 1fr auto;gap:30px;align-items:center;
+    padding:36px 0;border-top:1px solid var(--line);
+    transition:padding .3s, background .3s;cursor:pointer;
+  }
+  .svc-row:hover{padding-left:14px;padding-right:14px;background:var(--bg-2)}
+  .svc-row .num{font-family:'Anton',sans-serif;font-size:24px;color:var(--accent);letter-spacing:1px}
+  .svc-row h3{font-family:'Anton',sans-serif;font-size:clamp(28px,3.6vw,52px);font-weight:400;letter-spacing:1px;text-transform:uppercase;color:#fff}
+  .svc-row p{color:var(--muted);font-size:15px;line-height:1.55}
+  .svc-row .go{
+    width:54px;height:54px;border-radius:50%;background:#fff;color:#0a0a0a;
+    display:flex;align-items:center;justify-content:center;font-size:18px;
+    transition:background .25s, color .25s;
+  }
+  .svc-row:hover .go{background:var(--accent);color:#0a0a0a}
+
+  /* ABOUT */
+  .about{background:var(--bg)}
+  .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+  .about-img{
+    aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;
+    background:linear-gradient(135deg,#1a1a1a,#0a0a0a);
+    border:1px solid var(--line);
+    display:flex;align-items:flex-end;
+  }
+  .about-img video,.about-img img,.about-img .ph{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+  .about-img .stamp{
+    position:absolute;top:24px;right:24px;
+    width:120px;height:120px;border-radius:50%;background:var(--accent);color:#0a0a0a;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font-family:'Anton',sans-serif;font-size:14px;line-height:1.1;letter-spacing:1px;
+    text-transform:uppercase;font-weight:400;
+    transform:rotate(-8deg);
+    animation:spin 22s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(352deg)}}
+  .about-text h2{font-family:'Anton',sans-serif;font-size:clamp(44px,5.5vw,86px);font-weight:400;letter-spacing:1px;text-transform:uppercase;line-height:.95;margin-bottom:28px;color:#fff}
+  .about-text h2 .accent{color:var(--accent)}
+  .about-text p{font-size:17px;color:var(--muted);margin-bottom:18px;line-height:1.65;max-width:560px}
+  .about-text p strong{color:var(--text);font-weight:600}
+  .signature{
+    margin-top:30px;font-family:'Anton',sans-serif;font-size:38px;color:var(--accent);
+    letter-spacing:1px;text-transform:uppercase;
+  }
+
+  /* STATS */
+  .stats{
+    background:var(--accent);color:#0a0a0a;padding:90px 0;
+  }
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+  .stat{padding:0 18px;position:relative}
+  .stat:not(:last-child)::after{content:"";position:absolute;right:0;top:20%;height:60%;width:1px;background:rgba(10,10,10,.18)}
+  .stat .n{
+    font-family:'Anton',sans-serif;font-size:clamp(60px,7vw,108px);
+    line-height:1;letter-spacing:1px;color:#0a0a0a;
+  }
+  .stat .l{margin-top:10px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:rgba(10,10,10,.7);font-weight:600}
+
+  /* REVIEWS */
+  .reviews{background:#080808}
+  .rev-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .rev{
+    background:var(--bg-2);border-radius:20px;padding:36px;
+    border:1px solid var(--line);
+    display:flex;flex-direction:column;gap:24px;
+    transition:border-color .3s, transform .3s;
+  }
+  .rev:hover{border-color:var(--line-2);transform:translateY(-4px)}
+  .rev p{font-size:18px;line-height:1.5;color:var(--text);font-weight:400}
+  .rev .who{display:flex;align-items:center;gap:12px;margin-top:auto}
+  .rev .av{
+    width:46px;height:46px;border-radius:50%;background:var(--accent);color:#0a0a0a;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Anton',sans-serif;font-size:18px;letter-spacing:1px;
+  }
+  .rev .meta strong{display:block;font-weight:600;font-size:14px;color:var(--text)}
+  .rev .meta small{font-size:12px;color:var(--muted)}
+
+  /* CONTACT */
+  .contact{background:var(--bg)}
+  .c-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+  .c-info h2{font-family:'Anton',sans-serif;font-size:clamp(44px,5.5vw,86px);font-weight:400;letter-spacing:1px;text-transform:uppercase;line-height:.95;margin-bottom:24px;color:#fff}
+  .c-info h2 .accent{color:var(--accent)}
+  .c-info p{color:var(--muted);font-size:16px;max-width:440px;margin-bottom:32px;line-height:1.6}
+  .c-list{list-style:none;margin-top:30px}
+  .c-list li{padding:18px 0;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}
+  .c-list li:last-child{border-bottom:1px solid var(--line)}
+  .c-list .lbl{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
+  .c-list .val{font-size:16px;font-weight:500;color:var(--text)}
+  .c-list a.val{transition:color .25s}
+  .c-list a.val:hover{color:var(--accent)}
+
+  form{
+    background:var(--bg-2);border:1px solid var(--line);border-radius:20px;padding:32px;
+    display:flex;flex-direction:column;gap:18px;
+  }
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.2em}
+  .field input,.field textarea,.field select{
+    background:var(--bg);border:1px solid var(--line);border-radius:10px;
+    color:var(--text);font-family:inherit;font-size:15px;padding:14px 16px;
+    transition:border-color .25s, background .25s;
+  }
+  .field input::placeholder,.field textarea::placeholder{color:#555}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--accent);background:#0a0a0a}
+  .field textarea{min-height:120px;resize:vertical}
+  form .btn-primary{align-self:flex-start;margin-top:6px}
+
+  /* FOOTER */
+  footer{
+    background:#050505;color:#fff;
+    padding:80px 0 28px;border-top:1px solid var(--line);
+  }
+  .f-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;margin-bottom:60px;align-items:flex-start}
+  .f-top h4{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.25em;margin-bottom:18px}
+  .f-top a, .f-top li{color:#fff;font-size:15px;margin-bottom:10px;display:block;transition:color .25s}
+  .f-top a:hover{color:var(--accent)}
+  .f-mega{font-family:'Anton',sans-serif;font-size:clamp(60px,9vw,160px);letter-spacing:2px;line-height:.88;text-transform:uppercase;font-weight:400}
+  .f-mega .accent{color:var(--accent)}
+  .f-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-top:28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.2em}
+
+  /* REVEAL on scroll */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease, transform .8s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media (max-width: 980px){
+    .nav-links,.nav-cta{display:none}
+    .menu-btn{display:block}
+    h1.display{font-size:72px;letter-spacing:1px}
+    .hero-visuals{grid-template-columns:1fr 1fr;gap:12px}
+    .hl-grid{grid-template-columns:repeat(2,1fr)}
+    .svc-row{grid-template-columns:50px 1fr auto;gap:18px}
+    .svc-row p{display:none}
+    .about-grid,.c-grid{grid-template-columns:1fr;gap:40px}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:40px}
+    .stat:not(:last-child)::after{display:none}
+    .rev-grid{grid-template-columns:1fr}
+    .f-top{grid-template-columns:1fr 1fr;gap:30px}
+    section{padding:80px 0}
+    .marquee-track{font-size:28px;gap:40px}
+    .marquee-track span{gap:40px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="nav-inner">
+    <span style="display:none"></span>
+    <nav class="nav-links">
+      <a href="#hakkinda">Hakkında</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#referanslar">Referanslar</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a href="#iletisim" class="nav-cta">Randevu Al →</a>
+    <button class="menu-btn" aria-label="Menü">≡</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-inner">
+    <span class="hero-tag fade-up d1"><span class="blink"></span> Yeni danışan kabul ediyorum</span>
+    <h1 class="display" aria-label="Diyar Harun Çetin">
+      <span class="row"><span class="word w1">Diyar</span></span>
+      <span class="row"><span class="word w2">Harun</span></span>
+      <span class="row"><span class="word w3 accent">Çetin</span></span>
+    </h1>
+    <div class="hero-sub">
+      <p class="fade-up d2"><strong>Profesyonel Fitness Koçu.</strong> Birebir antrenman, online program ve kişiye özel beslenme planları. Hedefin ne olursa olsun — birlikte ulaşırız.</p>
+      <div class="hero-cta-row fade-up d3">
+        <a href="#iletisim" class="btn btn-primary">Ücretsiz görüşme <span class="arrow">→</span></a>
+        <a href="#hizmetler" class="btn btn-ghost">Hizmetleri keşfet</a>
+      </div>
+    </div>
+
+    <!-- HERO VISUAL ROW -->
+    <div class="hero-visuals reveal">
+      <div class="v-card tall">
+        <video src="hero1.mp4" autoplay muted loop playsinline></video>
+        <div class="ph o" style="display:flex">Antrenman<br/>Başlasın</div>
+        <span class="tag">Reels</span>
+      </div>
+      <div class="v-card">
+        <video src="hero2.mp4" autoplay muted loop playsinline></video>
+        <div class="ph k" style="display:flex">Disiplin<br/>=<br/>Sonuç</div>
+        <span class="tag">Form</span>
+      </div>
+      <div class="v-card">
+        <video src="hero3.mp4" autoplay muted loop playsinline></video>
+        <div class="ph w" style="display:flex">Bilime<br/>Dayalı</div>
+        <span class="tag">Studio</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>
+      Personal Training <span class="star">✦</span>
+      Online Coaching <span class="star">✦</span>
+      Beslenme Planı <span class="star">✦</span>
+      Strength &amp; Conditioning <span class="star">✦</span>
+      Postür Düzeltme <span class="star">✦</span>
+      Mobilite <span class="star">✦</span>
+    </span>
+    <span>
+      Personal Training <span class="star">✦</span>
+      Online Coaching <span class="star">✦</span>
+      Beslenme Planı <span class="star">✦</span>
+      Strength &amp; Conditioning <span class="star">✦</span>
+      Postür Düzeltme <span class="star">✦</span>
+      Mobilite <span class="star">✦</span>
+    </span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="hizmetler">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="lbl">Hizmetler</span>
+        <h2 style="margin-top:18px">Sana özel <span class="accent">koçluk.</span></h2>
+      </div>
+      <div class="h-right">Her program kişiye özel tasarlanır; ön görüşme, ölçüm, periyodik takip ve revizyonları içerir.</div>
+    </div>
+
+    <div class="svc-list">
+      <a href="#iletisim" class="svc-row reveal">
+        <div class="num">01</div>
+        <h3>Birebir Personal Training</h3>
+        <p>Stüdyoda, tamamen sana ayrılmış birebir seanslar. Teknik kontrolü altında ilerleyen kişiye özel program.</p>
+        <div class="go">→</div>
+      </a>
+      <a href="#iletisim" class="svc-row reveal">
+        <div class="num">02</div>
+        <h3>Online Koçluk</h3>
+        <p>Nerede olursan ol — aylık plan, video destekli kütüphane, haftalık form analizi ve 7/24 WhatsApp desteği.</p>
+        <div class="go">→</div>
+      </a>
+      <a href="#iletisim" class="svc-row reveal">
+        <div class="num">03</div>
+        <h3>Beslenme Danışmanlığı</h3>
+        <p>Hedefe yönelik makro planlama, pratik öğün listeleri ve sürdürülebilir bir yaşam tarzı kurgusu.</p>
+        <div class="go">→</div>
+      </a>
+      <a href="#iletisim" class="svc-row reveal">
+        <div class="num">04</div>
+        <h3>Sporcu Hazırlık</h3>
+        <p>Performans hedefli sporcular için kuvvet, kondisyon, mobilite ve yaralanma önleme odaklı özel paket.</p>
+        <div class="go">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="hakkinda">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="about.jpg" alt="Diyar Harun Çetin" onerror="this.style.display='none'" />
+        <video src="about.mp4" autoplay muted loop playsinline></video>
+        <div class="ph w" style="display:flex">D · H · Ç</div>
+        <div class="stamp">Strength<br/>+<br/>Discipline</div>
+      </div>
+      <div class="about-text reveal">
+        <span class="lbl" style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;text-transform:uppercase;letter-spacing:.25em"><span style="width:24px;height:1px;background:var(--accent);display:inline-block"></span> Hakkında</span>
+        <h2>Antrenman bir <span class="accent">sanat,</span> vücut senin imzandır.</h2>
+        <p>Ben <strong>Diyar Harun Çetin</strong>. Profesyonel fitness koçluğu yapıyor; sporcudan kurumsal yöneticiye geniş bir yelpazede insanların hedeflerine ulaşmasına eşlik ediyorum.</p>
+        <p>Benim için fitness yalnızca kas geliştirmek değil; duruşunu, enerjini, öz güvenini ve günlük yaşam kaliteni kalıcı olarak yükseltmektir. Bu yüzden her programı sıfırdan, sana özel kuruyorum.</p>
+        <p>Bilime dayalı yöntemleri, ölçülebilir sonuçları ve birebir ilgiyi bir arada sunarım. Hedef belirler, takip eder, gerektiğinde revize eder, birlikte ilerleriz.</p>
+        <div class="signature">— Diyar Harun</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="n">100+</div><div class="l">Mutlu Danışan</div></div>
+      <div class="stat reveal"><div class="n">5</div><div class="l">Yıl Tecrübe</div></div>
+      <div class="stat reveal"><div class="n">3K+</div><div class="l">Tamamlanan Seans</div></div>
+      <div class="stat reveal"><div class="n">%97</div><div class="l">Memnuniyet</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="referanslar">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="lbl">Referanslar</span>
+        <h2 style="margin-top:18px">Danışanlarımın <span class="accent">sözleriyle.</span></h2>
+      </div>
+      <div class="h-right">Farklı yaş ve hedeflerden, ortak nokta sürdürülebilir gelişim.</div>
+    </div>
+    <div class="rev-grid">
+      <div class="rev reveal">
+        <p>"Diyar ile çalışmak gerçek bir ayrıcalık. Programını disiplinle uyguladığında sonuç kaçınılmaz oluyor; hem fiziksel hem mental olarak yeniden doğdum."</p>
+        <div class="who"><div class="av">A</div><div class="meta"><strong>Ayşe K.</strong><small>Yönetici · 1 yıl</small></div></div>
+      </div>
+      <div class="rev reveal">
+        <p>"20 yaşımdan beri spor yapıyorum ama formumu bu kadar net oturtan ilk koç oldu. Her detay düşünülmüş, her hafta ölçülebilir gelişim."</p>
+        <div class="who"><div class="av">M</div><div class="meta"><strong>Mert T.</strong><small>Mühendis · 8 ay</small></div></div>
+      </div>
+      <div class="rev reveal">
+        <p>"Online koçluk alıyorum ama yanımda gibi. Her haftaki check-in seansları sayesinde hiç motivasyonum düşmedi."</p>
+        <div class="who"><div class="av">S</div><div class="meta"><strong>Selin Y.</strong><small>Avukat · Online · 6 ay</small></div></div>
+      </div>
+      <div class="rev reveal">
+        <p>"Beslenme planı dahil pakette 4 ayda 12 kilo verdim, üstelik aç kalmadan. Profesyonelliğine güvendiğim bir isim."</p>
+        <div class="who"><div class="av">B</div><div class="meta"><strong>Burak D.</strong><small>Girişimci · 4 ay</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="iletisim">
+  <div class="wrap">
+    <div class="c-grid">
+      <div class="c-info reveal">
+        <span class="lbl" style="font-size:12px;color:var(--muted);display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;text-transform:uppercase;letter-spacing:.25em"><span style="width:24px;height:1px;background:var(--accent);display:inline-block"></span> İletişim</span>
+        <h2>Birlikte çalışmaya <span class="accent">hazır mısın?</span></h2>
+        <p>Ücretsiz ön görüşme için aşağıdaki kanallardan ulaşabilir ya da formu doldurabilirsin. 24 saat içinde dönüş yapıyorum.</p>
+        <ul class="c-list">
+          <li><span class="lbl">Telefon / WhatsApp</span><a class="val" href="https://wa.me/905447603679" target="_blank" rel="noopener">+90 544 760 36 79</a></li>
+          <li><span class="lbl">Instagram</span><a class="val" href="https://instagram.com/haruncetin00" target="_blank" rel="noopener">@haruncetin00</a></li>
+          <li><span class="lbl">Stüdyo</span><span class="val">İstanbul, Türkiye</span></li>
+          <li><span class="lbl">Hafta içi</span><span class="val">07:00 — 21:00</span></li>
+          <li><span class="lbl">Hafta sonu</span><span class="val">08:00 — 20:00</span></li>
+        </ul>
+      </div>
+
+      <form class="reveal" id="contactForm" onsubmit="return sendToWhatsApp(event)">
+        <div class="field">
+          <label for="ad">Ad Soyad</label>
+          <input id="ad" type="text" required placeholder="Adınız ve soyadınız" />
+        </div>
+        <div class="field">
+          <label for="tel">Telefon</label>
+          <input id="tel" type="tel" required placeholder="+90 ..." />
+        </div>
+        <div class="field">
+          <label for="hizmet">İlgilendiğiniz Hizmet</label>
+          <select id="hizmet">
+            <option>Birebir Personal Training</option>
+            <option>Online Koçluk</option>
+            <option>Beslenme Danışmanlığı</option>
+            <option>Sporcu Hazırlık</option>
+            <option>Diğer / Bilmiyorum</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="msj">Mesajınız</label>
+          <textarea id="msj" placeholder="Hedefinizden kısaca bahsedin..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Gönder <span class="arrow">→</span></button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <div class="f-mega">Hadi <span class="accent">Başlayalım.</span></div>
+      </div>
+      <div>
+        <h4>Menü</h4>
+        <a href="#hakkinda">Hakkında</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#referanslar">Referanslar</a>
+        <a href="#iletisim">İletişim</a>
+      </div>
+      <div>
+        <h4>Sosyal</h4>
+        <a href="https://instagram.com/haruncetin00" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://wa.me/905447603679" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <div>© 2026 Diyar Harun Çetin</div>
+      <div>Profesyonel Fitness Koçluğu</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Form → WhatsApp yönlendirme
+  function sendToWhatsApp(e){
+    e.preventDefault();
+    const ad     = document.getElementById('ad').value.trim();
+    const tel    = document.getElementById('tel').value.trim();
+    const hizmet = document.getElementById('hizmet').value;
+    const msj    = document.getElementById('msj').value.trim();
+
+    const lines = [
+      'Merhaba Diyar, siteden ulaşıyorum.',
+      '',
+      '*Ad Soyad:* ' + ad,
+      '*Telefon:* ' + tel,
+      '*İlgilendiğim Hizmet:* ' + hizmet
+    ];
+    if(msj){ lines.push('', '*Mesajım:*', msj); }
+
+    const text = encodeURIComponent(lines.join('\n'));
+    const url  = 'https://wa.me/905447603679?text=' + text;
+    window.open(url, '_blank');
+    return false;
+  }
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Hide placeholder when video loads successfully
+  document.querySelectorAll('video').forEach(v => {
+    const ph = v.parentElement.querySelector('.ph');
+    if(!ph) return;
+    v.style.display = 'none';
+    v.addEventListener('loadeddata', () => {
+      v.style.display = 'block';
+      ph.style.display = 'none';
+    });
+    v.addEventListener('error', () => {
+      v.style.display = 'none';
+    });
+    try { v.load(); } catch(e){}
+  });
+
+  // Hide placeholder when image loads successfully
+  document.querySelectorAll('img').forEach(img => {
+    const ph = img.parentElement.querySelector('.ph');
+    if(!ph) return;
+    img.addEventListener('load', () => {
+      ph.style.display = 'none';
+    });
+  });
+
+  // Mobile menu (basic toggle)
+  const btn = document.querySelector('.menu-btn');
+  const links = document.querySelector('.nav-links');
+  btn?.addEventListener('click', () => {
+    if(links.style.display === 'flex'){ links.style.display = 'none'; }
+    else {
+      Object.assign(links.style, {
+        display:'flex', position:'absolute', top:'64px', left:'0', right:'0',
+        flexDirection:'column', background:'var(--bg)', padding:'20px 28px',
+        borderBottom:'1px solid var(--line)'
+      });
+    }
+  });
+</script>
+</body>
+</html>
